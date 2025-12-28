@@ -3,6 +3,7 @@ import SignIn from "./SignIn";
 import SignUp from "./SignUp";
 
 function App() {
+    //итоговая версия регистрации
     const [form, setForm] = useState("login");
 
     return (
