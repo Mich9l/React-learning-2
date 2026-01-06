@@ -1,22 +1,30 @@
-import { useState } from "react";
-import SignIn from "./SignIn";
-import SignUp from "./SignUp";
+
+import {Route, Routes} from "react-router-dom";
+import Laout from "./Laout.jsx";
+import NotFound from "./pages/notFound.jsx";
+import Location from "./pages/Location.jsx";
+import Main from "./pages/main.jsx";
+import Characters from "./pages/Characters.jsx";
+import Episodes from "./pages/Episode.jsx";
+
+
+
+
 
 function App() {
-    const [form, setForm] = useState("login");
+
 
     return (
-        <div>
-            {form === "login" ? (
-                <SignIn onSubmit={(data) => console.log("LOGIN", data)} />
-            ) : (
-                <SignUp onSubmit={(data) => console.log("SIGNUP", data)} />
-            )}
+        <Routes>
+            <Route path="/" element={<Laout/>}>
+                <Route path="/"element={<Main/>} />
+                <Route path="/characters" element={<Characters />} />
+                <Route path="locations" element={<Location />} />
+                <Route path="episodes" element={<Episodes />} />
+                <Route path="*" element={<NotFound />} />
+            </Route>
 
-            <button onClick={() => setForm(form === "login" ? "signup" : "login")}>
-                Переключить форму
-            </button>
-        </div>
+        </Routes>
     );
 }
 
