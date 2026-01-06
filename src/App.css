@@ -40,3 +40,70 @@
 .read-the-docs {
   color: #888;
 }
+.characters-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+    padding: 32px;
+}
+
+.character-card {
+    background: #1e1e1e;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.character-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+}
+
+.character-image {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.character-info {
+    padding: 16px;
+    color: #fff;
+}
+
+.character-info h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.description {
+    font-size: 14px;
+    line-height: 1.4;
+    color: #ccc;
+}
+
+.status {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status.alive {
+    background: #2ecc71;
+    color: #000;
+}
+
+.status.dead {
+    background: #e74c3c;
+    color: #fff;
+}
+
+.status.unknown {
+    background: #f1c40f;
+    color: #000;
+}
+
